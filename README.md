@@ -91,14 +91,17 @@ field is ready for manual typing.
 
 ## Remove
 
+Unbind the hotkey first, then remove the plugin:
+
 ```sh
+omarchy-shell shell call godofjoper.translate setHotkeyEnabled false
 omarchy plugin remove godofjoper.translate
 ```
 
-Disabling the plugin while it is running (`setHotkeyEnabled false`) unbinds the
-hotkey immediately. Removing the plugin while the shell is running also strips
-the `Google Translate` line from `bindings.lua` during shutdown; if you remove it
-while the shell is stopped, delete that line manually and run `hyprctl reload`.
+The plugin leaves its binding in place when it is unloaded, because the shell
+unloads it on every restart and plugin reload, not only on removal. If you
+already removed it, delete the `Google Translate` line from `bindings.lua` and
+run `hyprctl reload`.
 
 The state file `~/.local/state/omarchy/translate-selection.txt` (the last
 captured text) is left behind and can be deleted.

@@ -41,11 +41,12 @@ Scope {
   function pretty(combo) { return HK.pretty(combo) }
   function statusOf(combo) { return HK.status(binds, combo) }
 
-  // Register on load, unbind when the plugin goes away.
+  // Register on load. Nothing unbinds on destruction: the shell destroys this
+  // object on every restart and plugin reload, not only on removal, and an
+  // unset there rewrote bindings.lua twice (with a backup and a Hyprland
+  // reload each time) for no net change. Unbinding is explicit instead:
+  // setHotkeyEnabled false, or configure-hotkey.sh unset.
   Component.onCompleted: settingsFile.reload()
-  Component.onDestruction: {
-    Quickshell.execDetached(["bash", script, "unset"])
-  }
 
   function applySettings(text) {
     var s = HK.parseSettings(text)
